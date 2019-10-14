@@ -1,7 +1,12 @@
+# Авторизация
 Все методы требуют авторизации.
-В качестве авторизации используется токен в заголовке Authorization.
 
-Пример: `Authorization: Token abcdefg012345`
+Для авторизации используется токен выданный при регистрации. Чтобы выполнить авторизацию токен передается в заголовке `Authorization` при выполнении запроса к API системы. Токен может быть заменен в любое время по инициативе пользователя с использованием специализированного API для работы с токенами авторизации.
+
+Пример:
+```
+Authorization: Token YOUR_TOKEN_HERE
+```
 
 # Отправка сообщения
 URL: `https://api.sms-io.ru/sms-api/v1/message/`
@@ -17,6 +22,13 @@ REQUEST BODY:
     "text": "string"
 }
 ```
+
+```
+external_id - Уникальный идентификатор сообщения в вашей системе
+to_number - Номер телефона получателя сообщения (на данный момент мы работаем только с получателями из России)
+text - Текст сообщения (на данный момент мы поддерживаем только отпраку сообщений до 70 символов)
+```
+
 
 RESPONSE BODY:
 
@@ -37,7 +49,7 @@ RESPONSE BODY:
 Запрос:
 ```bash
 http POST https://api.sms-io.ru/sms-api/v1/message/ \
-    Authorization:"Token __YOUR_TOKEN_HERE__" \
+    Authorization:"Token YOUR_TOKEN_HERE" \
     external_id="testSendMessage" \
     to_number="+79876543210" \
     text="some text"
