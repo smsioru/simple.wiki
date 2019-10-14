@@ -27,7 +27,7 @@ RESPONSE BODY:
     "message_id": "string",
     "status": "string",
     "text": "string",
-    "to_number": "string"
+    "to_number": "string",
     "project_alias": "string"
 }
 ```
@@ -36,7 +36,11 @@ RESPONSE BODY:
 
 Запрос:
 ```bash
-http POST https://api.sms-io.ru/sms-api/v1/message/ Authorization:"Token __YOUR_TOKEN_HERE__" external_id="testSendMessage" to_number="+79876543210" text="some text"
+http POST https://api.sms-io.ru/sms-api/v1/message/ \
+    Authorization:"Token __YOUR_TOKEN_HERE__" \
+    external_id="testSendMessage" \
+    to_number="+79876543210" \
+    text="some text"
 ```
 
 Ответ:
@@ -47,7 +51,8 @@ http POST https://api.sms-io.ru/sms-api/v1/message/ Authorization:"Token __YOUR_
     "message_id": "86e7edd8-e85a-4134-9053-a0e337b411fd",
     "status": "Ready",
     "text": "some text",
-    "to_number": "+79876543210"
+    "to_number": "+79876543210",
+    "project_alias": "default"
 }
 ```
 
