@@ -71,7 +71,6 @@ http POST https://api.sms-io.ru/sms-api/v1/message/ \
     "external_id": "testSendMessage",
     "message_id": "86e7edd8-e85a-4134-9053-a0e337b411fd",
     "status": "Ready",
-    "text": "some text",
     "to_number": "+79876543210",
     "project_alias": "default"
 }
