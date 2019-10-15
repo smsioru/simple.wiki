@@ -174,7 +174,7 @@ results - Массив сообщений в формате:
 
 Запрос:
 ```bash
-http "https://api.sms-io.ru/sms-api/v1/message/?page=1&page_size=2" Authorization:"Token _YOUR_TOKEN_HERE_"
+http "https://api.sms-io.ru/sms-api/v1/message/?page=2&page_size=2" Authorization:"Token _YOUR_TOKEN_HERE_"
 ```
 
 Ответ:
