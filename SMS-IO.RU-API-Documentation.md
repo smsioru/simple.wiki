@@ -47,7 +47,7 @@ RESPONSE BODY:
 ```
 created_at - Время создания сообщения
 external_id - Уникальный идентификатор сообщения в вашей системе
-message_id - Уникальный идентификатор сообщения в нашей системе
+message_id - Уникальный идентификатор сообщения в системе SMS-IO.RU
 status - Статус сообщения
 to_number - Номер телефона получателя сообщения
 project_alias - Алиас проекта с которым связано сообщение
@@ -59,16 +59,16 @@ project_alias - Алиас проекта с которым связано со�
 ```bash
 http POST https://api.sms-io.ru/sms-api/v1/message/ \
     Authorization:"Token YOUR_TOKEN_HERE" \
-    external_id="testSendMessage" \
+    external_id="my_external_id" \
     to_number="+79876543210" \
-    text="some text"
+    text="Текст сообщения"
 ```
 
 Ответ:
 ```bash
 {
     "created_at": "2019-10-13T14:13:10.403770Z",
-    "external_id": "testSendMessage",
+    "external_id": "my_external_id",
     "message_id": "86e7edd8-e85a-4134-9053-a0e337b411fd",
     "status": "Ready",
     "to_number": "+79876543210",
@@ -76,10 +76,61 @@ http POST https://api.sms-io.ru/sms-api/v1/message/ \
 }
 ```
 
-
 # Чтение сообщения
-URL:
+URL: `https://api.sms-io.ru/sms-api/v1/message/MESSAGE_ID_or_EXTERNAL_ID/`
 
+```
+MESSAGE_ID_or_EXTERNAL_ID - Идентификатор сообщения. В качестве идентификатора можно использлвать как внутренний так и внешний идентификаторы.
+```
+
+METHOD: `GET`
+
+RESPONSE BODY:
+
+```json
+{
+    "created_at": "string",
+    "external_id": "string",
+    "message_id": "string",
+    "status": "string",
+    "to_number": "string",
+    "project_alias": "string"
+}
+```
+
+```
+created_at - Время создания сообщения
+external_id - Уникальный идентификатор сообщения в вашей системе
+message_id - Уникальный идентификатор сообщения в нашей системе
+status - Статус сообщения
+to_number - Номер телефона получателя сообщения
+project_alias - Алиас проекта с которым связано сообщение
+```
+
+## Пример (с использованием [httpie](https://httpie.org))
+
+Запрос:
+```bash
+http https://api.sms-io.ru/sms-api/v1/message/my_external_id/ Authorization:"Token YOUR_TOKEN_HERE"
+```
+
+или
+
+```bash
+http https://api.sms-io.ru/sms-api/v1/message/86e7edd8-e85a-4134-9053-a0e337b411fd/ Authorization:"Token YOUR_TOKEN_HERE"
+```
+
+Ответ:
+```bash
+{
+    "created_at": "2019-10-13T14:13:10.403770Z",
+    "external_id": "my_external_id",
+    "message_id": "86e7edd8-e85a-4134-9053-a0e337b411fd",
+    "status": "Ready",
+    "to_number": "+79876543210",
+    "project_alias": "default"
+}
+```
 
 # Чтение списка сообщений
 URL:
