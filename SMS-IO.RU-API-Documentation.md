@@ -5,7 +5,7 @@
 
 Пример:
 ```
-Authorization: Token YOUR_TOKEN_HERE
+Authorization: Token _YOUR_TOKEN_HERE_
 ```
 
 # Отправка сообщения
@@ -58,7 +58,7 @@ project_alias - Алиас проекта с которым связано со�
 Запрос:
 ```bash
 http POST https://api.sms-io.ru/sms-api/v1/message/ \
-    Authorization:"Token YOUR_TOKEN_HERE" \
+    Authorization:"Token _YOUR_TOKEN_HERE_" \
     external_id="my_external_id" \
     to_number="+79876543210" \
     text="Текст сообщения"
@@ -77,10 +77,10 @@ http POST https://api.sms-io.ru/sms-api/v1/message/ \
 ```
 
 # Чтение сообщения
-URL: `https://api.sms-io.ru/sms-api/v1/message/MESSAGE_ID_or_EXTERNAL_ID/`
+URL: `https://api.sms-io.ru/sms-api/v1/message/_MESSAGE_ID_OR_EXTERNAL_ID_/`
 
 ```
-MESSAGE_ID_or_EXTERNAL_ID - Идентификатор сообщения. В качестве идентификатора можно использлвать как внутренний так и внешний идентификаторы.
+_MESSAGE_ID_OR_EXTERNAL_ID_ - Идентификатор сообщения. В качестве идентификатора можно использлвать как внутренний так и внешний идентификаторы.
 ```
 
 METHOD: `GET`
@@ -111,13 +111,13 @@ project_alias - Алиас проекта с которым связано со�
 
 Запрос:
 ```bash
-http https://api.sms-io.ru/sms-api/v1/message/my_external_id/ Authorization:"Token YOUR_TOKEN_HERE"
+http https://api.sms-io.ru/sms-api/v1/message/my_external_id/ Authorization:"Token _YOUR_TOKEN_HERE_"
 ```
 
 или
 
 ```bash
-http https://api.sms-io.ru/sms-api/v1/message/86e7edd8-e85a-4134-9053-a0e337b411fd/ Authorization:"Token YOUR_TOKEN_HERE"
+http https://api.sms-io.ru/sms-api/v1/message/86e7edd8-e85a-4134-9053-a0e337b411fd/ Authorization:"Token _YOUR_TOKEN_HERE_"
 ```
 
 Ответ:
@@ -133,8 +133,69 @@ http https://api.sms-io.ru/sms-api/v1/message/86e7edd8-e85a-4134-9053-a0e337b411
 ```
 
 # Чтение списка сообщений
-URL:
+URL: `https://api.sms-io.ru/sms-api/v1/message/?page=_PAGE_&page_size=_PAGE_SIZE_&ordering=_ORDERING_`
 
+Доступные параметры:
+```
+page - Страница списка
+page_size - Кол-во элементов на странице (не более 1000)
+ordering - Порядок сортировки сообщений (возможные значения: external_id, to_number, status, created_at)
+```
+
+METHOD: `GET`
+
+RESPONSE BODY:
+
+```json
+{
+    "count": "number",
+    "next": "string",
+    "previous": "string",
+    "results": "array"
+}
+```
+
+```
+count - Общее количество ваших сообщений
+next - Ссылка на следующую страницу (если следующей стрины нет, то вернет null)
+previous - Ссылка на предыдущую страницу (если следующей стрины нет, то вернет null)
+results - Массив сообщений
+```
+
+## Пример (с использованием [httpie](https://httpie.org))
+
+Запрос:
+```bash
+http https://api.sms-io.ru/sms-api/v1/message/ Authorization:"Token _YOUR_TOKEN_HERE_"
+```
+
+Ответ:
+```bash
+{
+    "count": 8, 
+    "next": "https://api.sms-io.ru/sms-api/v1/message/?page=3&page_size=2", 
+    "previous": "https://api.sms-io.ru/sms-api/v1/message/?page_size=2", 
+    "results": [
+        {
+            "created_at": "2019-10-13T13:10:07.404515Z", 
+            "external_id": "my_external_id_1", 
+            "message_id": "3dd258d8-dd7e-4c83-96fe-1e6976f28f9a", 
+            "project_alias": "default", 
+            "status": "Ready", 
+            "to_number": "+79876543210"
+        }, 
+        {
+            "created_at": "2019-10-13T13:10:10.095029Z", 
+            "external_id": "my_external_id_2", 
+            "message_id": "d8a19b48-f05b-424e-a027-9dae7d071bd8", 
+            "project_alias": "default", 
+            "status": "Ready", 
+            "to_number": "+79876543210"
+        }
+    ]
+}
+
+```
 
 # Примечание
-Описание нашего API доступнов в OpenAPI спецификации.
+Описание нашего API доступнов в формате спецификации OpenAPI (Swagger) v2.
