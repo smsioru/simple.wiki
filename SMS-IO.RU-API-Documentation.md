@@ -19,7 +19,8 @@ REQUEST BODY:
 {
     "external_id": "string",
     "to_number": "string",
-    "text": "string"
+    "text": "string",
+    "project_alias": "string"
 }
 ```
 
@@ -27,8 +28,8 @@ REQUEST BODY:
 external_id - Уникальный идентификатор сообщения в вашей системе
 to_number - Номер телефона получателя сообщения (на данный момент мы работаем только с получателями из России)
 text - Текст сообщения (на данный момент мы поддерживаем только отпраку сообщений до 70 символов)
+project_alias - Алиас проекта с которым будет связано сообщение (необязательный параметр)
 ```
-
 
 RESPONSE BODY:
 
@@ -38,10 +39,18 @@ RESPONSE BODY:
     "external_id": "string",
     "message_id": "string",
     "status": "string",
-    "text": "string",
     "to_number": "string",
     "project_alias": "string"
 }
+```
+
+```
+created_at - Время создания сообщения
+external_id - Уникальный идентификатор сообщения в вашей системе
+message_id - Уникальный идентификатор сообщения в нашей системе
+status - Статус сообщения
+to_number - Номер телефона получателя сообщения
+project_alias - Алиас проекта с которым связано сообщение
 ```
 
 ## Пример (с использованием [httpie](https://httpie.org))
