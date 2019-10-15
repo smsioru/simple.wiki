@@ -159,14 +159,22 @@ RESPONSE BODY:
 count - Общее количество ваших сообщений
 next - Ссылка на следующую страницу (если следующей стрины нет, то вернет null)
 previous - Ссылка на предыдущую страницу (если следующей стрины нет, то вернет null)
-results - Массив сообщений
+results - Массив сообщений в формате:
+{
+    "created_at": "string",
+    "external_id": "string",
+    "message_id": "string",
+    "status": "string",
+    "to_number": "string",
+    "project_alias": "string"
+}
 ```
 
 ## Пример (с использованием [httpie](https://httpie.org))
 
 Запрос:
 ```bash
-http https://api.sms-io.ru/sms-api/v1/message/ Authorization:"Token _YOUR_TOKEN_HERE_"
+http https://api.sms-io.ru/sms-api/v1/message/?page_size=2 Authorization:"Token _YOUR_TOKEN_HERE_"
 ```
 
 Ответ:
