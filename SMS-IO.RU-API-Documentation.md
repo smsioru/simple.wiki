@@ -206,4 +206,4 @@ http "https://api.sms-io.ru/sms-api/v1/message/?page=2&page_size=2" Authorizatio
 ```
 
 # Примечание
-Описание нашего API доступнов в формате спецификации OpenAPI (Swagger) v2.
+Описание нашего API доступнов в формате спецификации OpenAPI (Swagger) v2 - https://github.com/smsioru/swagger.
