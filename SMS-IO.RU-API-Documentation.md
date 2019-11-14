@@ -20,15 +20,19 @@ REQUEST BODY:
     "external_id": "string",
     "to_number": "string",
     "text": "string",
-    "project_alias": "string"
+    "project_alias": "string",
+    "ttl_in_seconds": "integer"
 }
 ```
 
 ```
+Обязательные параметры:
 external_id* - Уникальный идентификатор сообщения в вашей системе
 to_number* - Номер телефона получателя сообщения (на данный момент мы работаем только с получателями из России)
 text* - Текст сообщения (на данный момент мы поддерживаем только отпраку сообщений до 70 символов)
+Дополнительные параметры:
 project_alias - Алиас проекта с которым будет связано сообщение (необязательный параметр)
+ttl_in_seconds - Заданное время жизни сообщения в секундах, если сообщение не отправлено или не доставлено в течении заданного времени, то оно исключается из очереди и заблокированная сумма, равная стоимости сообщения, возвращается на баланс пользователя.
 ```
 
 RESPONSE BODY:
@@ -40,7 +44,8 @@ RESPONSE BODY:
     "message_id": "string",
     "status": "string",
     "to_number": "string",
-    "project_alias": "string"
+    "project_alias": "string",
+    "ttl_in_seconds": "integer"
 }
 ```
 
@@ -51,6 +56,7 @@ message_id - Уникальный идентификатор сообщения 
 status - Статус сообщения
 to_number - Номер телефона получателя сообщения
 project_alias - Алиас проекта с которым связано сообщение
+ttl_in_seconds - Заданное время жизни сообщения
 ```
 
 ## Пример (с использованием [httpie](https://httpie.org))
@@ -72,7 +78,8 @@ http POST https://api.sms-io.ru/sms-api/v1/message/ \
     "message_id": "86e7edd8-e85a-4134-9053-a0e337b411fd",
     "status": "Ready",
     "to_number": "+79876543210",
-    "project_alias": "default"
+    "project_alias": "default",
+    "ttl_in_seconds": 259200
 }
 ```
 
@@ -94,7 +101,8 @@ RESPONSE BODY:
     "message_id": "string",
     "status": "string",
     "to_number": "string",
-    "project_alias": "string"
+    "project_alias": "string",
+    "ttl_in_seconds": "integer"
 }
 ```
 
@@ -105,6 +113,7 @@ message_id - Уникальный идентификатор сообщения 
 status - Статус сообщения
 to_number - Номер телефона получателя сообщения
 project_alias - Алиас проекта с которым связано сообщение
+ttl_in_seconds - Заданное время жизни сообщения
 ```
 
 ## Пример (с использованием [httpie](https://httpie.org))
@@ -128,7 +137,8 @@ http https://api.sms-io.ru/sms-api/v1/message/86e7edd8-e85a-4134-9053-a0e337b411
     "message_id": "86e7edd8-e85a-4134-9053-a0e337b411fd",
     "status": "Ready",
     "to_number": "+79876543210",
-    "project_alias": "default"
+    "project_alias": "default",
+    "ttl_in_seconds": 259200
 }
 ```
 
@@ -166,7 +176,8 @@ results - Массив сообщений в формате:
     "message_id": "string",
     "status": "string",
     "to_number": "string",
-    "project_alias": "string"
+    "project_alias": "string",
+    "ttl_in_seconds": "integer"
 }
 ```
 
@@ -190,7 +201,8 @@ http "https://api.sms-io.ru/sms-api/v1/message/?page=2&page_size=2" Authorizatio
             "message_id": "3dd258d8-dd7e-4c83-96fe-1e6976f28f9a", 
             "project_alias": "default", 
             "status": "Ready", 
-            "to_number": "+79876543210"
+            "to_number": "+79876543210",
+            "ttl_in_seconds": 259200
         }, 
         {
             "created_at": "2019-10-13T13:10:10.095029Z", 
@@ -198,7 +210,8 @@ http "https://api.sms-io.ru/sms-api/v1/message/?page=2&page_size=2" Authorizatio
             "message_id": "d8a19b48-f05b-424e-a027-9dae7d071bd8", 
             "project_alias": "default", 
             "status": "Ready", 
-            "to_number": "+79876543210"
+            "to_number": "+79876543210",
+            "ttl_in_seconds": 259200
         }
     ]
 }
